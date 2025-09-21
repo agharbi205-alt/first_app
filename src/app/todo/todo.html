@@ -1,0 +1,17 @@
+<h1>Liste des taches à faire : </h1>
+<ul>
+    <!--<li *ngFor="let t of todos"></li>!-->
+    @for (todo of todos; track todo.id) {
+        @if(todo.state!="complete"){
+        <li>
+            {{todo.task}}
+            <button (click)="supprimTask(todo.id)">Supprimer une Task</button>
+            <button (click)="startmodif(todo.id)">Modifier une Task</button>
+        </li> 
+        }
+    } 
+</ul>
+<input [(ngModel)]="modif" placeholder="text à modifier" (mouseout)="modifTask()"/>
+<input [(ngModel)]="task" />
+<button (click)="ajoutTask()">Ajouter une Task</button>
+
